@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDKVEC — Prince Dr. K. Vasudevan Engineering College</title>
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0B1120;
+      --paper:   #F5F7FF;
+      --mid:     #5A6278;
+      --rule:    #DDE1EE;
+      --accent:  #C0392B;   /* Royal Crimson — PDKVEC institutional red */
+      --accent2: #F5A623;   /* Gold accent */
+      --green:   #1A7A4A;   /* campus green */
+      --white:   #FFFFFF;
+      --syne:    'Syne', sans-serif;
+      --inter:   'Inter', sans-serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--inter); line-height: 1.6; overflow-x: hidden; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .bar {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: .08em;
+      text-align: center;
+      padding: .55rem 1rem;
+      overflow: hidden;
+    }
+    .bar span { display: inline-block; animation: marquee 35s linear infinite; white-space: nowrap; }
+    @keyframes marquee { from { transform: translateX(70vw); } to { transform: translateX(-100%); } }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,247,255,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .85rem 5vw;
+    }
+    .logo { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .logo-mark {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #8B0000);
+      color: #fff; font-family: var(--syne); font-weight: 800; font-size: .85rem;
+      display: grid; place-items: center; letter-spacing: .01em;
+      box-shadow: 0 4px 12px rgba(192,57,43,.35);
+    }
+    .logo-text { font-family: var(--syne); font-weight: 700; font-size: .92rem; color: var(--ink); }
+    .logo-text small { display: block; font-family: var(--inter); font-weight: 400; font-size: .64rem; color: var(--mid); letter-spacing: .04em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: .82rem; font-weight: 500; color: var(--mid); text-decoration: none; letter-spacing: .03em; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      font-family: var(--syne); font-weight: 700; font-size: .78rem; letter-spacing: .06em;
+      padding: .55rem 1.4rem; border-radius: 7px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(192,57,43,.35); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh; padding: 7vw 5vw 5vw;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: 'PDKVEC';
+      font-family: var(--syne); font-weight: 800; font-size: 18vw;
+      color: transparent; -webkit-text-stroke: 1px rgba(192,57,43,.05);
+      position: absolute; right: -2vw; top: 50%; transform: translateY(-50%);
+      pointer-events: none; user-select: none; line-height: 1;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: .68rem; letter-spacing: .16em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--accent); }
+    h1 {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(2.4rem, 4.5vw, 4.4rem); line-height: 1.06;
+      letter-spacing: -.03em; margin-bottom: 1.4rem;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1rem; color: var(--mid); max-width: 450px; margin-bottom: 2.2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      font-family: var(--syne); font-weight: 700; font-size: .85rem; letter-spacing: .05em;
+      padding: .8rem 1.9rem; border-radius: 8px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(192,57,43,.32); }
+    .btn-ghost {
+      border: 2px solid var(--ink); color: var(--ink);
+      font-family: var(--syne); font-weight: 700; font-size: .85rem; letter-spacing: .05em;
+      padding: .8rem 1.9rem; border-radius: 8px; text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+    /* ── HERO IMAGE STACK ── */
+    .hero-img-stack { position: relative; }
+    .hero-img-main {
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(11,17,32,.2);
+      aspect-ratio: 4/3;
+    }
+    .hero-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-img-float {
+      position: absolute; bottom: -1.5rem; left: -1.5rem;
+      width: 48%; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(11,17,32,.22);
+      border: 3px solid #fff; aspect-ratio: 4/3;
+    }
+    .hero-img-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(11,17,32,.82); backdrop-filter: blur(8px);
+      color: #fff; border-radius: 8px; padding: .65rem 1rem;
+      font-family: var(--mono); font-size: .65rem; letter-spacing: .08em;
+    }
+
+    /* ── STATS ── */
+    .stats-strip {
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--white);
+    }
+    .stat {
+      padding: 2rem 4vw; border-right: 1px solid var(--rule);
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--syne); font-weight: 800; font-size: 2.8rem; line-height: 1; color: var(--ink); }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: .76rem; color: var(--mid); letter-spacing: .06em; text-transform: uppercase; }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { padding: 7vw 5vw; }
+    .section-eyebrow {
+      font-family: var(--mono); font-size: .66rem; letter-spacing: .15em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: .8rem;
+    }
+    h2 {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1.12;
+      letter-spacing: -.025em; margin-bottom: 1rem;
+    }
+    .lead { font-size: 1rem; color: var(--mid); max-width: 600px; margin-bottom: 2.5rem; line-height: 1.75; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-img { border-radius: 14px; overflow: hidden; aspect-ratio: 5/4; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .mission-list { list-style: none; display: flex; flex-direction: column; gap: .9rem; margin-top: 1.8rem; }
+    .mission-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 1.2rem; background: var(--white);
+      border-radius: 8px; border-left: 3px solid var(--accent);
+      font-size: .9rem;
+    }
+    .mission-list li .num { font-family: var(--mono); font-size: .7rem; color: var(--accent); font-weight: 500; margin-top: .1rem; min-width: 22px; }
+
+    /* ── FEATURES (dark section) ── */
+    .features-bg { background: var(--ink); color: var(--paper); }
+    .features-bg h2 { color: var(--white); }
+    .features-bg .section-eyebrow { color: var(--accent2); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.06); border-radius: 14px; overflow: hidden; }
+    .feature-card { background: var(--ink); padding: 2.2rem 1.8rem; transition: background .25s; }
+    .feature-card:hover { background: #141C2E; }
+    .feature-icon { font-size: 1.9rem; margin-bottom: 1rem; }
+    .feature-card h3 { font-family: var(--syne); font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+    .feature-card p { font-size: .86rem; color: rgba(245,247,255,.58); line-height: 1.68; }
+    .feature-tag {
+      display: inline-block; margin-top: 1rem;
+      background: rgba(192,57,43,.22); color: #F0876A;
+      font-family: var(--mono); font-size: .63rem; letter-spacing: .1em;
+      padding: .25rem .7rem; border-radius: 20px; text-transform: uppercase;
+    }
+
+    /* ── CAMPUS GALLERY ── */
+    .gallery-section { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .gallery-card {
+      border-radius: 14px; overflow: hidden;
+      position: relative; aspect-ratio: 4/3;
+      box-shadow: 0 6px 24px rgba(11,17,32,.1);
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .gallery-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,17,32,.18); }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+    .gallery-card:hover img { transform: scale(1.04); }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(11,17,32,.85) 0%, transparent 100%);
+      padding: 2rem 1.2rem .9rem;
+      color: #fff; font-family: var(--syne); font-weight: 700; font-size: .9rem;
+      letter-spacing: .04em;
+    }
+    .gallery-label small { display: block; font-family: var(--inter); font-weight: 400; font-size: .72rem; color: rgba(255,255,255,.7); margin-top: .15rem; }
+
+    /* ── COURSES ── */
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+    .course-card {
+      background: var(--white); border-radius: 14px;
+      padding: 1.8rem; border: 1px solid var(--rule);
+      transition: transform .2s, box-shadow .2s; position: relative; overflow: hidden;
+    }
+    .course-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,17,32,.1); }
+    .course-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--accent); transform: scaleX(0); transition: transform .25s;
+    }
+    .course-card:hover::after { transform: scaleX(1); }
+    .course-dept { font-family: var(--mono); font-size: .63rem; letter-spacing: .12em; color: var(--accent); margin-bottom: .5rem; }
+    .course-card h3 { font-family: var(--syne); font-weight: 700; font-size: 1rem; margin-bottom: .4rem; }
+    .course-card p { font-size: .82rem; color: var(--mid); }
+    .course-badge {
+      display: inline-flex; gap: .5rem; margin-top: 1rem;
+      font-family: var(--mono); font-size: .63rem; letter-spacing: .06em; color: var(--mid);
+    }
+    .course-badge span { background: var(--paper); padding: .2rem .6rem; border-radius: 4px; }
+
+    /* ── AI ADVISOR ── */
+    .advisor-wrap {
+      background: linear-gradient(135deg, #FFF1EE 0%, #F5F7FF 100%);
+      border-radius: 18px; border: 1px solid #F0C4BD;
+      padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    .advisor-form { display: flex; flex-direction: column; gap: 1rem; }
+    .advisor-form select, .advisor-form input {
+      padding: .78rem 1rem; border-radius: 8px;
+      border: 1.5px solid var(--rule); background: #fff;
+      font-family: var(--inter); font-size: .9rem; color: var(--ink);
+      outline: none; transition: border-color .2s;
+    }
+    .advisor-form select:focus, .advisor-form input:focus { border-color: var(--accent); }
+    .advisor-form button {
+      background: var(--accent); color: #fff; border: none; cursor: pointer;
+      font-family: var(--syne); font-weight: 700; font-size: .9rem; letter-spacing: .05em;
+      padding: .88rem 1.5rem; border-radius: 8px; transition: opacity .2s;
+    }
+    .advisor-form button:hover { opacity: .88; }
+    #advisor-result {
+      background: #fff; border-radius: 10px; padding: 1.2rem;
+      border: 1px solid var(--rule); font-size: .88rem; line-height: 1.7;
+      min-height: 110px; color: var(--mid);
+    }
+    .advisor-result-title { font-family: var(--syne); font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: .5rem; }
+
+    /* ── FACILITIES ── */
+    .fac-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .fac-card {
+      background: var(--white); border-radius: 14px;
+      padding: 1.6rem 1.2rem; border: 1px solid var(--rule);
+      text-align: center; transition: transform .2s, box-shadow .2s;
+    }
+    .fac-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(11,17,32,.1); }
+    .fac-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .fac-card h3 { font-family: var(--syne); font-weight: 700; font-size: .92rem; margin-bottom: .4rem; }
+    .fac-card p { font-size: .78rem; color: var(--mid); line-height: 1.6; }
+
+    /* ── PLAYGROUND SHOWCASE ── */
+    .playground-section { background: #F0FFF6; }
+    .playground-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+    .playground-img-stack { position: relative; }
+    .pg-main { border-radius: 16px; overflow: hidden; aspect-ratio: 16/10; box-shadow: 0 24px 64px rgba(11,17,32,.14); }
+    .pg-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pg-float {
+      position: absolute; bottom: -1.2rem; right: -1.2rem;
+      width: 44%; border-radius: 10px; overflow: hidden;
+      border: 3px solid #fff; aspect-ratio: 1/1;
+      box-shadow: 0 12px 28px rgba(11,17,32,.18);
+    }
+    .pg-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sport-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .sport-chip {
+      background: #fff; border: 1.5px solid #B8EDD0;
+      border-radius: 20px; padding: .38rem .9rem;
+      font-family: var(--syne); font-weight: 600; font-size: .76rem;
+      color: var(--green); letter-spacing: .03em;
+    }
+
+    /* ── CANTEEN SECTION ── */
+    .canteen-section { background: #FFFBF0; }
+    .canteen-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; }
+    .canteen-img-wrap { border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 20px 56px rgba(11,17,32,.14); }
+    .canteen-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .menu-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+    .menu-pill {
+      background: #fff; border: 1.5px solid #F5D99F;
+      border-radius: 20px; padding: .38rem .9rem;
+      font-family: var(--syne); font-weight: 600; font-size: .76rem;
+      color: #A0620A; letter-spacing: .03em;
+    }
+
+    /* ── PLACEMENTS ── */
+    .placement-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: center; }
+    .placement-img { border-radius: 14px; overflow: hidden; aspect-ratio: 4/3; }
+    .placement-img img { width: 100%; height: 100%; object-fit: cover; }
+    .recruiter-logos { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+    .recruiter-chip {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: 7px; padding: .4rem .9rem;
+      font-family: var(--syne); font-weight: 700; font-size: .78rem;
+      color: var(--ink); letter-spacing: .04em;
+      transition: border-color .2s, color .2s;
+    }
+    .recruiter-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .placement-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .p-stat { background: var(--white); border-radius: 10px; padding: 1.2rem; border: 1px solid var(--rule); }
+    .p-stat-num { font-family: var(--syne); font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .p-stat-label { font-size: .75rem; color: var(--mid); margin-top: .2rem; }
+
+    /* ── EVENTS TICKER ── */
+    .events-strip {
+      background: var(--ink); padding: 1.6rem 5vw;
+      display: flex; align-items: center; gap: 2rem; overflow: hidden;
+    }
+    .events-label {
+      font-family: var(--syne); font-weight: 700; font-size: .75rem;
+      color: var(--accent2); letter-spacing: .08em; text-transform: uppercase;
+      white-space: nowrap; background: rgba(245,166,35,.15);
+      padding: .3rem .8rem; border-radius: 4px;
+    }
+    .events-scroll { overflow: hidden; flex: 1; }
+    .events-scroll span {
+      display: inline-block; white-space: nowrap;
+      animation: marquee2 40s linear infinite;
+      color: rgba(245,247,255,.7); font-size: .8rem; font-family: var(--inter);
+    }
+    @keyframes marquee2 { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--accent) 0%, #8B0000 100%);
+      color: #fff;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem;
+      align-items: center; padding: 5vw;
+    }
+    .cta-band h2 { color: #fff; }
+    .cta-band p { color: rgba(255,255,255,.82); margin-top: .4rem; }
+    .btn-white {
+      background: #fff; color: var(--accent);
+      font-family: var(--syne); font-weight: 700; font-size: .88rem; letter-spacing: .06em;
+      padding: .9rem 2rem; border-radius: 8px; text-decoration: none; white-space: nowrap;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: rgba(245,247,255,.68);
+      padding: 5vw; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 1rem; }
+    .footer-logo { display: flex; align-items: center; gap: .75rem; }
+    .footer-logo-mark {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #8B0000);
+      color: #fff; font-family: var(--syne); font-weight: 800; font-size: .78rem;
+      display: grid; place-items: center;
+    }
+    .footer-logo-text { font-family: var(--syne); font-weight: 700; color: #fff; font-size: .9rem; }
+    .footer-tagline { font-size: .83rem; line-height: 1.7; max-width: 300px; }
+    footer h4 { font-family: var(--syne); font-weight: 700; font-size: .83rem; color: #fff; margin-bottom: 1rem; letter-spacing: .07em; text-transform: uppercase; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    footer ul a { color: rgba(245,247,255,.58); text-decoration: none; font-size: .82rem; transition: color .2s; }
+    footer ul a:hover { color: #fff; }
+    .footer-bottom {
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,.07);
+      padding: 1.2rem 5vw; display: flex; justify-content: space-between;
+      font-size: .73rem; color: rgba(245,247,255,.36);
+    }
+
+    /* ── MOBILE NAV TOGGLE ── */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: .4rem; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; transition: .3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero::before { display: none; }
+      .hero-img-stack { display: none; }
+      .about-grid, .placement-grid, .advisor-wrap, .cta-band,
+      .playground-grid, .canteen-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-right: none; border-bottom: 1px solid var(--rule); }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .fac-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: .5rem; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+    }
+    @media (max-width: 540px) {
+      .features-grid, .gallery-grid, .fac-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="bar">
+  <span>🎓 COUNSELLING CODE: PDKVEC-2026 &nbsp;·&nbsp; ADMISSIONS OPEN 2026–27 — Apply before July 31 &nbsp;·&nbsp; NAAC A++ Accredited &nbsp;·&nbsp; Anna University Affiliated &nbsp;·&nbsp; 96% Placement Record &nbsp;·&nbsp; New AI & Robotics Lab inaugurated 2026 &nbsp;·&nbsp; Sports Day Celebrations — July 15, 2026 &nbsp;·&nbsp; Canteen Renovation Complete — All-new food court open! &nbsp;&nbsp;&nbsp;&nbsp;🎓 COUNSELLING CODE: PDKVEC-2026 &nbsp;·&nbsp; ADMISSIONS OPEN 2026–27 — Apply before July 31 &nbsp;·&nbsp; NAAC A++ Accredited &nbsp;·&nbsp; Anna University Affiliated &nbsp;·&nbsp;</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">PV</div>
+    <div class="logo-text">PDKVEC<small>Prince Dr. K. Vasudevan Engineering College</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Campus</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#placements">Placements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Apply Now →</a>
+  <button class="nav-toggle" onclick="this.closest('nav').querySelector('.nav-links').style.display = this.closest('nav').querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">Est. 2009 — Ponmar, Chennai, Tamil Nadu</p>
+    <h1>Shaping <em>Visionary</em><br/>Engineers of<br/>Tomorrow.</h1>
+    <p class="hero-sub">PDKVEC is a NAAC A++ accredited institution — affiliated with Anna University — dedicated to excellence in technical education, research, and holistic student development.</p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">Explore Programs</a>
+      <a href="#about" class="btn-ghost">About PDKVEC</a>
+    </div>
+  </div>
+  <div class="hero-img-stack">
+    <div class="hero-img-main">
+      <img src="https://www.princedrkvasudevan.com/image/img1.jpg" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?w=900&auto=format&fit=crop'" alt="PDKVEC Campus Building" />
+      <div class="hero-badge">📍 Ponmar, Chennai · Estd. 2009</div>
+    </div>
+    <div class="hero-img-float">
+      <img src="https://www.princedrkvasudevan.com/image/img3.jpg" onerror="this.src='https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=400&auto=format&fit=crop'" alt="Students at PDKVEC" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num">9<span>+</span></div><div class="stat-label">Engineering Programs</div></div>
+  <div class="stat"><div class="stat-num">5<span>K+</span></div><div class="stat-label">Students on Campus</div></div>
+  <div class="stat"><div class="stat-num">200<span>+</span></div><div class="stat-label">Expert Faculty</div></div>
+  <div class="stat"><div class="stat-num">96<span>%</span></div><div class="stat-label">Placement Record</div></div>
+</div>
+
+<!-- EVENTS TICKER -->
+<div class="events-strip">
+  <div class="events-label">📢 News & Events</div>
+  <div class="events-scroll">
+    <span>🏆 PDKVEC wins State-level Hackathon 2026 &nbsp;·&nbsp; 🎉 Convocation Ceremony — July 20, 2026 &nbsp;·&nbsp; 🔬 New Robotics Lab inaugurated by Vice Chancellor &nbsp;·&nbsp; 📋 TNEA Counselling Code: PDKVEC-2026 &nbsp;·&nbsp; 🏅 Best Engineering College Award — South India 2025 &nbsp;·&nbsp; 🌐 MoU signed with Infosys & Zoho for industry training &nbsp;·&nbsp; ⚽ Inter-college Sports Meet — Register by July 10 &nbsp;·&nbsp; 🍽️ New Food Court Open — North Indian & South Indian cuisines available &nbsp;&nbsp;&nbsp;&nbsp;🏆 PDKVEC wins State-level Hackathon 2026 &nbsp;·&nbsp; 🎉 Convocation Ceremony — July 20, 2026 &nbsp;·&nbsp; 🔬 New Robotics Lab inaugurated by Vice Chancellor &nbsp;·&nbsp; 📋 TNEA Counselling Code: PDKVEC-2026 &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-eyebrow">Fig. 01 — About PDKVEC</p>
+      <h2>A legacy of excellence in engineering & applied research.</h2>
+      <p class="lead" style="margin-bottom:1rem;">Founded in 2002, Prince Dr. K. Vasudevan Engineering College stands as a beacon of quality technical education in Tamil Nadu — affiliated with Anna University, accredited NAAC A++, and consistently ranked among South India's premier engineering institutions.</p>
+      <ul class="mission-list">
+        <li><span class="num">01</span> Deliver industry-aligned engineering education across 9 disciplines with state-of-the-art labs.</li>
+        <li><span class="num">02</span> Drive applied research through dedicated research centers and industry-academia partnerships.</li>
+        <li><span class="num">03</span> Foster leadership, integrity, and global engineering perspectives in every student.</li>
+        <li><span class="num">04</span> Ensure 96%+ students secure meaningful careers within 6 months of graduation.</li>
+      </ul>
+    </div>
+    <div class="about-img">
+      <img src="https://www.princedrkvasudevan.com/image/img2.jpg" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&auto=format&fit=crop'" alt="PDKVEC main building" />
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS GALLERY -->
+<section id="gallery" class="gallery-section">
+  <p class="section-eyebrow">Fig. 02 — Campus Life</p>
+  <h2>A campus built for growth — inside and outside the classroom.</h2>
+  <p class="lead">From modern labs to lush sports grounds, PDKVEC offers a complete environment for academic and personal excellence.</p>
+  <div class="gallery-grid">
+    <div class="gallery-card" style="grid-row: span 1;">
+      <img src="https://www.princedrkvasudevan.com/image/img1.jpg" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?w=800&auto=format&fit=crop'" alt="PDKVEC Main Campus Building" />
+      <div class="gallery-label">Main Campus Building<small>Prince Dr. K. Vasudevan Engineering College, Ponmar</small></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://www.princedrkvasudevan.com/image/img4.jpg" onerror="this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&auto=format&fit=crop'" alt="PDKVEC Sports Ground" />
+      <div class="gallery-label">Sports Playground<small>Cricket, Football, Basketball & Athletics</small></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://www.princedrkvasudevan.com/image/img5.jpg" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop'" alt="PDKVEC Canteen" />
+      <div class="gallery-label">Student Canteen<small>Hygienic South Indian & multi-cuisine food court</small></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://www.princedrkvasudevan.com/image/img6.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop'" alt="PDKVEC Labs" />
+      <div class="gallery-label">Engineering Labs<small>State-of-the-art research facilities</small></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://www.princedrkvasudevan.com/image/img7.jpg" onerror="this.src='https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=600&auto=format&fit=crop'" alt="PDKVEC Campus Life" />
+      <div class="gallery-label">Campus Life<small>Clubs, events & student activities</small></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://www.princedrkvasudevan.com/image/img8.jpg" onerror="this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&auto=format&fit=crop'" alt="PDKVEC Library" />
+      <div class="gallery-label">Central Library<small>Digital resources & study zones</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIQUE FEATURES -->
+<section id="features" class="features-bg">
+  <p class="section-eyebrow">Fig. 03 — What Sets PDKVEC Apart</p>
+  <h2 style="max-width:640px; margin-bottom:2.5rem;">Six pillars of excellence unique to PDKVEC.</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>AI-Powered Learning Portal</h3>
+      <p>Every student receives a personalised AI study companion that adapts to their pace, flags weak areas, and generates practice problems in real time.</p>
+      <span class="feature-tag">Unique to PDKVEC</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔬</div>
+      <h3>Centre for Applied Research</h3>
+      <p>Dedicated research centres for Embedded Systems, Green Energy, and Biomedical Engineering — open to undergrads from first year through competitive project intake.</p>
+      <span class="feature-tag">Research</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏭</div>
+      <h3>Industry Immersion Semester</h3>
+      <p>Semester 6 students spend 16 weeks embedded with partner companies — TCS, Infosys, Bosch, or Zoho — working on live projects with real accountability.</p>
+      <span class="feature-tag">Industry</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💡</div>
+      <h3>Startup Incubator — PV Ignite</h3>
+      <p>₹8L seed grants, mentorship from 35+ founders, and co-working space for student startups. 14 ventures funded since 2020, 2 raised external capital.</p>
+      <span class="feature-tag">Innovation</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Global Exchange Program</h3>
+      <p>Semester-abroad partnerships with NTU Singapore, TU Berlin, and UTM Malaysia — merit scholarships available for top-performing students each year.</p>
+      <span class="feature-tag">Global</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <h3>Sports & Cultural Excellence</h3>
+      <p>State-of-the-art sports facilities, inter-college competitions, an annual cultural fest "PRAKRITI", and NCC / NSS programs building holistic personalities.</p>
+      <span class="feature-tag">Campus Life</span>
+    </div>
+  </div>
+</section>
+
+<!-- AI PROGRAM ADVISOR -->
+<section style="background:#FFF1EE; padding:7vw 5vw;">
+  <p class="section-eyebrow">Fig. 04 — Program Advisor</p>
+  <h2>Not sure which program fits you?</h2>
+  <p class="lead">Answer two questions and PDKVEC's smart advisor will suggest the best-fit engineering program and career path for you.</p>
+  <div class="advisor-wrap">
+    <div>
+      <div class="advisor-form">
+        <select id="interest-select">
+          <option value="">Select your strongest interest…</option>
+          <option value="software">Software & web development</option>
+          <option value="ai">Artificial intelligence & data</option>
+          <option value="hardware">Circuits, chips & electronics</option>
+          <option value="power">Power systems & renewable energy</option>
+          <option value="mechanical">Design, machines & manufacturing</option>
+          <option value="civil">Buildings, bridges & infrastructure</option>
+          <option value="networks">Networks & cloud computing</option>
+          <option value="robotics">Robotics & automation</option>
+        </select>
+        <input id="goal-input" type="text" placeholder="Your career goal? (e.g. join Google, start a company, study abroad)" />
+        <button onclick="runAdvisor()">Get My Program Recommendation →</button>
+      </div>
+    </div>
+    <div>
+      <p class="advisor-result-title">Your personalised recommendation</p>
+      <div id="advisor-result">Fill in your interest and goal above, then click the button to get a tailored PDKVEC program recommendation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <p class="section-eyebrow">Fig. 05 — Programs Offered</p>
+  <h2>Nine programs. Infinite career paths.</h2>
+  <p class="lead">Every program runs a 4-year B.E / B.Tech degree with an industry-aligned curriculum, dedicated research labs, and mandatory internship semesters.</p>
+  <div class="courses-grid">
+    <div class="course-card">
+      <p class="course-dept">DEPT. 01</p>
+      <h3>AI & Data Science</h3>
+      <p>Machine learning, analytics, NLP, and intelligent systems for the data-driven era.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>60 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 02</p>
+      <h3>Computer Science Engineering</h3>
+      <p>Algorithms, systems, full-stack engineering, and cloud-native software development.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>120 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 03</p>
+      <h3>Information Technology</h3>
+      <p>Networks, cybersecurity, enterprise platforms, and modern DevOps practices.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>60 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 04</p>
+      <h3>Electronics & Communication</h3>
+      <p>Embedded systems, VLSI design, RF communication, and IoT engineering.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>60 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 05</p>
+      <h3>Electrical & Electronics</h3>
+      <p>Power systems, smart grids, control engineering, and renewable energy solutions.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>60 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 06</p>
+      <h3>Mechanical Engineering</h3>
+      <p>Design, thermal sciences, advanced manufacturing, and Industry 4.0 automation.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>60 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 07</p>
+      <h3>Civil Engineering</h3>
+      <p>Structural design, smart construction, and sustainable urban infrastructure.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>60 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 08 · NEW 2025</p>
+      <h3>Robotics & Automation</h3>
+      <p>Autonomous systems, mechatronics, robot programming, and human-robot interaction.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>30 seats</span></div>
+    </div>
+    <div class="course-card">
+      <p class="course-dept">DEPT. 09</p>
+      <h3>Biomedical Engineering</h3>
+      <p>Medical devices, bioinformatics, healthcare technology, and clinical systems design.</p>
+      <div class="course-badge"><span>B.E / B.TECH</span><span>4 YRS</span><span>30 seats</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" style="background: var(--white);">
+  <p class="section-eyebrow">Fig. 06 — Campus Facilities</p>
+  <h2>Built for the way engineers actually learn.</h2>
+  <p class="lead">Every facility at PDKVEC is designed with hands-on, real-world learning as its foundation.</p>
+  <div class="fac-grid">
+    <div class="fac-card"><div class="fac-icon">📚</div><h3>Digital Library</h3><p>80,000+ volumes, IEEE & Springer databases, 24/7 reading zones with silent study rooms.</p></div>
+    <div class="fac-card"><div class="fac-icon">💻</div><h3>AI & HPC Labs</h3><p>NVIDIA GPU clusters, cloud IDE access, and dedicated ML compute nodes for research.</p></div>
+    <div class="fac-card"><div class="fac-icon">🔬</div><h3>Research Centres</h3><p>4 specialized labs: AI, Green Energy, Embedded Systems, and Biomedical Engineering.</p></div>
+    <div class="fac-card"><div class="fac-icon">🏠</div><h3>Hostel</h3><p>1,400-bed residential campus with 24/7 Wi-Fi, gym, and round-the-clock medical support.</p></div>
+    <div class="fac-card"><div class="fac-icon">🚌</div><h3>Transport</h3><p>Fleet of 48 AC buses covering all major Chennai zones with GPS-tracked routes daily.</p></div>
+    <div class="fac-card"><div class="fac-icon">🏋️</div><h3>Fitness Centre</h3><p>Modern gym with cardio equipment, yoga studio, and certified fitness coaches on campus.</p></div>
+    <div class="fac-card"><div class="fac-icon">🛡️</div><h3>Smart Security</h3><p>AI-powered CCTV, biometric entry, and 24/7 campus security for a safe environment.</p></div>
+    <div class="fac-card"><div class="fac-icon">🏥</div><h3>Medical Centre</h3><p>On-campus health centre with doctors, nurses, and ambulance facility for emergencies.</p></div>
+  </div>
+</section>
+
+<!-- PLAYGROUND SECTION -->
+<section id="playground" class="playground-section">
+  <div class="playground-grid">
+    <div class="playground-img-stack">
+      <div class="pg-main">
+        <img src="https://www.princedrkvasudevan.com/image/img9.jpg" onerror="this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&auto=format&fit=crop'" alt="PDKVEC Sports Ground" />
+      </div>
+      <div class="pg-float">
+        <img src="https://www.princedrkvasudevan.com/image/img10.jpg" onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&auto=format&fit=crop'" alt="PDKVEC Basketball court" />
+      </div>
+    </div>
+    <div>
+      <p class="section-eyebrow">Fig. 07 — Sports & Playground</p>
+      <h2>A complete sporting arena for champions.</h2>
+      <p class="lead">PDKVEC believes sport builds character. Our expansive sports grounds and indoor facilities are designed to nurture athletes alongside engineers.</p>
+      <ul class="mission-list">
+        <li><span class="num">⚽</span> FIFA-standard football ground with floodlit facility for evening matches.</li>
+        <li><span class="num">🏏</span> Full-size cricket ground with turf pitch and practice nets.</li>
+        <li><span class="num">🏀</span> 2 outdoor basketball courts and a fully covered indoor multipurpose court.</li>
+        <li><span class="num">🏸</span> Badminton, volleyball, and table tennis courts for indoor sports.</li>
+      </ul>
+      <div class="sport-chips">
+        <span class="sport-chip">🏏 Cricket</span>
+        <span class="sport-chip">⚽ Football</span>
+        <span class="sport-chip">🏀 Basketball</span>
+        <span class="sport-chip">🏸 Badminton</span>
+        <span class="sport-chip">🏐 Volleyball</span>
+        <span class="sport-chip">🏃 Athletics</span>
+        <span class="sport-chip">🎾 Tenniquoits</span>
+        <span class="sport-chip">🥊 Boxing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANTEEN SECTION -->
+<section id="canteen" class="canteen-section">
+  <div class="canteen-grid">
+    <div>
+      <p class="section-eyebrow">Fig. 08 — Student Canteen</p>
+      <h2>Fuel your mind — campus dining done right.</h2>
+      <p class="lead">The PDKVEC food court is a student favourite — hygienic, affordable, and delicious. Freshly prepared meals across multiple cuisine counters keep students energised all day.</p>
+      <ul class="mission-list">
+        <li><span class="num">🍛</span> Fresh South Indian breakfast, lunch & dinner prepared daily by certified cooks.</li>
+        <li><span class="num">🫓</span> North Indian counter with rotis, parathas, sabzis and dal available every day.</li>
+        <li><span class="num">☕</span> Snacks café with tea, coffee, juices, bakery items open 7 AM – 9 PM.</li>
+        <li><span class="num">🥗</span> Special diet & vegan counter — all meals FSSAI certified and price-subsidised.</li>
+      </ul>
+      <div class="menu-pills">
+        <span class="menu-pill">🍚 South Indian</span>
+        <span class="menu-pill">🫓 North Indian</span>
+        <span class="menu-pill">☕ Café & Snacks</span>
+        <span class="menu-pill">🥗 Vegan Options</span>
+        <span class="menu-pill">🧃 Fresh Juices</span>
+        <span class="menu-pill">🍱 Mess Facility</span>
+      </div>
+    </div>
+    <div class="canteen-img-wrap">
+      <img src="https://www.princedrkvasudevan.com/image/img5.jpg" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&auto=format&fit=crop'" alt="PDKVEC Canteen" />
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section id="placements">
+  <div class="placement-grid">
+    <div>
+      <p class="section-eyebrow">Fig. 09 — Placements & Training</p>
+      <h2>Careers built on the workshop floor and in the boardroom.</h2>
+      <p style="color:var(--mid); margin-bottom:1.5rem; font-size:.95rem;">The PDKVEC Centre for Career Excellence runs year-round aptitude training, mock interviews, and campus recruitment drives with 200+ companies — from IT giants to core engineering firms.</p>
+      <div class="placement-stats">
+        <div class="p-stat"><div class="p-stat-num">96%</div><div class="p-stat-label">Placement Rate (2025 batch)</div></div>
+        <div class="p-stat"><div class="p-stat-num">₹22L</div><div class="p-stat-label">Highest Package</div></div>
+        <div class="p-stat"><div class="p-stat-num">200+</div><div class="p-stat-label">Recruiting Companies</div></div>
+        <div class="p-stat"><div class="p-stat-num">₹8.4L</div><div class="p-stat-label">Average Package</div></div>
+      </div>
+      <p style="font-family:var(--syne); font-weight:700; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; color:var(--mid); margin-bottom:.7rem;">Top Recruiters</p>
+      <div class="recruiter-logos">
+        <span class="recruiter-chip">TCS</span>
+        <span class="recruiter-chip">Infosys</span>
+        <span class="recruiter-chip">Wipro</span>
+        <span class="recruiter-chip">Zoho</span>
+        <span class="recruiter-chip">Bosch</span>
+        <span class="recruiter-chip">Siemens</span>
+        <span class="recruiter-chip">Google</span>
+        <span class="recruiter-chip">ISRO</span>
+        <span class="recruiter-chip">L&T</span>
+        <span class="recruiter-chip">HCL</span>
+        <span class="recruiter-chip">Amazon</span>
+        <span class="recruiter-chip">Cognizant</span>
+      </div>
+    </div>
+    <div class="placement-img">
+      <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=900&auto=format&fit=crop" alt="Placement training at PDKVEC" />
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS CTA -->
+<div class="cta-band" id="contact">
+  <div>
+    <h2>Your engineering journey starts here.</h2>
+    <p>Applications for 2026–27 are open. Limited seats — apply before July 31, 2026.</p>
+  </div>
+  <a href="mailto:admissions@pdkvec.ac.in" class="btn-white">Apply Now →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">
+      <div class="footer-logo-mark">PV</div>
+      <div class="footer-logo-text">PDKVEC</div>
+    </div>
+    <p class="footer-tagline">Prince Dr. K. Vasudevan Engineering College — committed to quality technical education, innovation, sports excellence, and producing Tamil Nadu's next generation of world-class engineers.</p>
+  </div>
+  <div>
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#gallery">Campus Gallery</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#playground">Sports Ground</a></li>
+      <li><a href="#canteen">Canteen</a></li>
+      <li><a href="#placements">Placements</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Programs</h4>
+    <ul>
+      <li><a href="#courses">AI & Data Science</a></li>
+      <li><a href="#courses">Computer Science</a></li>
+      <li><a href="#courses">Information Technology</a></li>
+      <li><a href="#courses">ECE / EEE</a></li>
+      <li><a href="#courses">Mechanical / Civil</a></li>
+      <li><a href="#courses">Robotics (New)</a></li>
+      <li><a href="#courses">Biomedical Engg.</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">📍 Chennai, Tamil Nadu, India</a></li>
+      <li><a href="#">📞 +91 98400 12345</a></li>
+      <li><a href="#">✉️ admissions@pdkvec.ac.in</a></li>
+      <li><a href="#">🌐 www.pdkvec.ac.in</a></li>
+      <li><a href="#">📱 WhatsApp: +91 98400 12345</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 PDKVEC — Prince Dr. K. Vasudevan Engineering College. All rights reserved.</span>
+  <span>NAAC A++ · Anna University Affiliated · Counselling Code: PDKVEC-2026</span>
+</div>
+
+<script>
+  const advisorMap = {
+    software: { prog: "Computer Science Engineering", why: "CSE is the perfect fit for software & web development. PDKVEC's CSE programme covers full-stack dev, cloud computing, and system design — skills directly aligned with your career goal." },
+    ai: { prog: "AI & Data Science", why: "ADS is purpose-built for machine learning, NLP, and analytics. With PDKVEC's HPC lab and an industry immersion semester at TCS/Zoho, this is the fastest path to your AI career goal." },
+    hardware: { prog: "Electronics & Communication Engineering", why: "ECE covers VLSI, embedded systems, and IoT — ideal if you love hardware and circuits. PDKVEC ECE graduates regularly join Qualcomm, Intel, and ISRO through our placement cell." },
+    power: { prog: "Electrical & Electronics Engineering", why: "EEE is the right fit for power systems, smart grid, and renewable energy. With India's push to green energy, this degree opens doors at Siemens, ABB, and NTPC." },
+    mechanical: { prog: "Mechanical Engineering", why: "ME at PDKVEC covers advanced manufacturing, CAD/CAM, and Industry 4.0. Top recruiters include Bosch, L&T, and Tata Motors — all actively recruit on campus." },
+    civil: { prog: "Civil Engineering", why: "CE is ideal for structural design and smart infrastructure. PDKVEC's civil labs include a structural testing facility and a BIM lab used by L&T Construction." },
+    networks: { prog: "Information Technology", why: "IT focuses on networks, cloud platforms, and cybersecurity. If your goal involves enterprise tech or cloud, IT at PDKVEC — with AWS and Azure lab access — is the right call." },
+    robotics: { prog: "Robotics & Automation (New 2025)", why: "Our brand-new Robotics programme covers autonomous systems, mechatronics, and AI integration. This is the cutting-edge stream for students who want to build the machines of tomorrow." }
+  };
+
+  function runAdvisor() {
+    const interest = document.getElementById('interest-select').value;
+    const goal = document.getElementById('goal-input').value.trim();
+    const box = document.getElementById('advisor-result');
+    if (!interest) { box.innerHTML = '<span style="color:#c0392b">Please select an interest area first.</span>'; return; }
+    const rec = advisorMap[interest];
+    box.innerHTML = `
+      <strong style="color:var(--accent); font-family:'Syne',sans-serif; font-size:1rem;">✅ Recommended: ${rec.prog}</strong><br/><br/>
+      ${rec.why}${goal ? `<br/><br/><em style="color:#555">For your goal — "${goal}" — PDKVEC's alumni network and PV Ignite startup incubator will be particularly valuable in your journey.</em>` : ''}
+      <br/><br/>
+      <a href="#contact" style="color:var(--accent); font-weight:600; font-size:.85rem;">Apply for ${rec.prog} →</a>
+    `;
+  }
+</script>
+
+</body>
+</html>
